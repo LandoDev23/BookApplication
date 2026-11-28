@@ -31,7 +31,7 @@ public abstract class Book implements BookInterface {
         return genre;
     }
 
-    public String bookType() {
+    public String getBookType() {
         return bookType;
     }
 

@@ -47,7 +47,8 @@ public class AudioBook extends Book{
         }
         @Override
         protected String toFileLine() {
-            return title + "," + author + "," + genre + "," + "null" + this.getMinutes() + "," + cost;
+            return title + "," + author + "," + genre + "," + this.getBookType() + ","+
+                    "null" + "," +  this.getMinutes() + "," + cost;
         }
 
         @Override

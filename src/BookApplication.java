@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class BookApplication {
+    private static final Scanner scnr = new Scanner(System.in); //a constant scanner to avoid and troubles
     static void main() {
         Scanner scnr = new Scanner(System.in);
         boolean running = true;
@@ -16,23 +17,23 @@ public class BookApplication {
             //reloads the book list after every iteration to account for changes
             List<Book> books = loadBooks();
             displayChoices();
-            String choice = scnr.next();
+            String choice = scnr.nextLine().trim();
 
             switch (choice) {
                 case "1":
-                    addBook(scnr);
+                    addBook();
                     break;
                 case "2":
-                    searchBooks(scnr, books);
+                    searchBooks(books);
                     break;
                 case "3":
-                    sortBooks(scnr, books);
+                    sortBooks(books);
                     break;
                 case "4":
                     displayStatistics(books);
                     break;
                 case "5":
-                    saveAndLoad(scnr, books);
+                    saveAndLoad(books);
                     break;
                 case "0":
                     running = false;
@@ -45,7 +46,9 @@ public class BookApplication {
             }
         }
     }
-    private static void saveAndLoad(Scanner scnr, List<Book> books) {
+    private static void saveAndLoad(List<Book> books) {
+
+
         System.out.print("S = save data to the file, L = load data from the file: ");
         String choice = scnr.nextLine().trim();
 
@@ -81,38 +84,45 @@ public class BookApplication {
                 + String.format("%.2f", PrintedBook.getTotalPrintedCost()));
         PrintedBook.displayLastThree();
     }
-    private static void sortBooks(Scanner scanner, List<Book> books) {
+    private static void sortBooks( List<Book> books) {
         if (books.isEmpty()) {
             System.out.println("No books to sort.");
             return;
         }
-
         System.out.println("Sort by: 1. Title   2. Author   3. Cost");
         System.out.print("Enter your choice: ");
-        String choice = scanner.nextLine().trim();
+        String choice = scnr.nextLine().trim();
 
         List<Book> sorted = new ArrayList<>(books);   // sort a copy; file order stays unchanged
 
         switch (choice) {
             case "1":
                 sorted.sort((a, b) -> a.getTitle().compareToIgnoreCase(b.getTitle())); //sorts list using List.sort
+                for (Book book : sorted) {
+                    System.out.println(book.getTitle());
+                }
                 break;
             case "2":
                 sorted.sort((a, b) -> a.getAuthor().compareToIgnoreCase(b.getAuthor()));
+                for (Book book : sorted) {
+                    System.out.println(book.getAuthor());
+                }
                 break;
             case "3":
                 sorted.sort((a, b) -> Double.compare(a.getCost(), b.getCost()));
+                for (Book book : sorted) {
+                    System.out.println(book.getCost());
+                }
                 break;
             default:
                 System.out.println("Invalid choice.");
                 return;
         }
 
-        for (Book book : sorted) {
-            System.out.println(book);
-        }
+
+
     }
-    private static void searchBooks(Scanner scnr, List<Book> books) {
+    private static void searchBooks(List<Book> books) {
         System.out.print("Enter a title, author or genre to search for: ");
         String keyword = scnr.nextLine().trim().toLowerCase();
 //gets keyword
@@ -156,7 +166,9 @@ public class BookApplication {
         }
         return false;
     }
-    private static void addBook(Scanner scnr) { //add book function
+    private static void addBook() { //add book function
+
+
         System.out.print("Book type (P = printed, A = audio): "); //see if printed or audio
         String type = scnr.nextLine().trim();
         boolean printed = type.equalsIgnoreCase("P");
@@ -192,14 +204,14 @@ public class BookApplication {
                     System.out.println("Pages must be greater than 0. Book not added.");
                     return;
                 }
-                new PrintedBook(title, author, genre, type, cost, pages);   // registers itself in Book
+                new PrintedBook(title, author, genre, "Printed", cost, pages);   // registers itself in Book
             } else {
                 int minutes = Integer.parseInt(scnr.nextLine().trim());
                 if (minutes <= 0) {
                     System.out.println("Minutes must be greater than 0. Book not added.");
                     return;
                 }
-                new AudioBook(title, author, genre, type, cost, minutes);            // registers itself in Book
+                new AudioBook(title, author, genre, "Audio", cost, minutes);            // registers itself in Book
             }
 
             Book.saveToFile();   // write the updated list to the file
@@ -207,16 +219,17 @@ public class BookApplication {
         } catch (NumberFormatException e) {
             System.out.println("Invalid number. Book not added.");
         }
+
     }
     public static void displayChoices(){ //displays cli menu
         String choiceBox =
                 """
+                   
                    1. Add Book
                    2. Search Books
                    3. Sort Books
                    4. Display Stats
-                   5. Save Data
-                   6. Load Data
+                   5. Save or Load Data
                    0: Exit""";
         System.out.println(choiceBox);
         System.out.println("Enter in your choice: ");
@@ -256,9 +269,9 @@ public class BookApplication {
                     double cost = Double.parseDouble(p[6]);
 
 
-                    if (type.equalsIgnoreCase("AUDIO")) {
+                    if (type.equalsIgnoreCase("Audio")) {
                         books.add(new AudioBook(title, author, genre, type, cost, minutes));
-                    } else if (type.equalsIgnoreCase("PRINTED")) {
+                    } else if (type.equalsIgnoreCase("Printed")) {
                         books.add(new PrintedBook(title, author, genre,type, cost, pages));
                     } else {
                         System.out.println("Unknown book type, skipping: " + line);
