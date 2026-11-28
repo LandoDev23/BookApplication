@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,6 +72,18 @@ public abstract class Book implements BookInterface {
             }
             return result;
         }
+    public static boolean saveToFile() {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME))) {
+            for (Book book : allBooks) {
+                writer.println(book.toFileLine());
+            }
+            return true;
+        } catch (IOException e) {
+            System.out.println("Error saving file '" + FILE_NAME + "': " + e.getMessage());
+            return false;
+        }
+    }
+
     public static List<Book> getAllBooks() { //this method returns a copy of the list so that other classes have access
         return new ArrayList<>(allBooks);
     }
