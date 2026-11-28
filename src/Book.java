@@ -75,6 +75,11 @@ public abstract class Book implements BookInterface {
     protected String toFileLine() {
         return title + "," + author + "," + genre + "," + cost + "," + bookType;
     }
+    @Override
+    public String toString() {
+        return "Title: " + title + ", Author: " + author + ", Genre: " + genre
+                + ", Cost: $" + String.format("%.2f", getCost()) + ", Type: " + bookType;
+    }
 
 
 }
