@@ -83,7 +83,9 @@ public abstract class Book implements BookInterface {
             return false;
         }
     }
-
+    public static void clearAllBooks() {
+        allBooks.clear();
+    }
     public static List<Book> getAllBooks() { //this method returns a copy of the list so that other classes have access
         return new ArrayList<>(allBooks);
     }
