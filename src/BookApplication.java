@@ -1,0 +1,169 @@
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Scanner;
+
+public class BookApplication {
+    static void main() {
+        Scanner scnr = new Scanner(System.in);
+        boolean running = true;
+
+        while(running){
+            //reloads the book list after every iteration to account for changes
+            List<Book> books = loadBooks();
+            displayChoices();
+            String choice = scnr.next();
+
+            switch (choice) {
+                case "1":
+                    addBook(scnr);
+                    break;
+                case "2":
+                    searchBooks(scnr, books);
+                    break;
+                case "3":
+                    sortBooks(scnr, books);
+                    break;
+                case "4":
+                    displayStatistics(books);
+                    break;
+                case "5":
+                    saveAndLoad(scnr, books);
+                    break;
+                case "0":
+                    running = false;
+                    System.out.println("Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter a number from 0 to 5.");
+
+
+            }
+        }
+    }
+    private static void addBook(Scanner scnr) { //add book function
+        System.out.print("Book type (P = printed, A = audio): "); //see if printed or audio
+        String type = scnr.nextLine().trim();
+        boolean printed = type.equalsIgnoreCase("P");
+        if (!printed && !type.equalsIgnoreCase("A")) {
+            System.out.println("Invalid type. Book not added.");
+            return;
+        }
+
+        System.out.print("Title: ");
+        String title = scnr.nextLine().trim(); //gets info for constructor
+        System.out.print("Author: ");
+        String author = scnr.nextLine().trim();
+        System.out.print("Genre: ");
+        String genre = scnr.nextLine().trim();
+
+        if (!isValidText(title) || !isValidText(author) || !isValidText(genre)) { //input validation for strings
+            System.out.println("Title, author and genre cannot be blank or contain commas. Book not added.");
+            return;
+        }
+
+        try {
+            System.out.print("Cost: $"); //input validation for the integers
+            double cost = Double.parseDouble(scnr.nextLine().trim());
+            if (cost < 0) {
+                System.out.println("Cost cannot be negative. Book not added.");
+                return;
+            }
+
+            if (printed) {
+                System.out.print("Number of pages: ");
+                int pages = Integer.parseInt(scnr.nextLine().trim());
+                if (pages <= 0) {
+                    System.out.println("Pages must be greater than 0. Book not added.");
+                    return;
+                }
+                new PrintedBook(title, author, genre, type, cost, pages);   // registers itself in Book
+            } else {
+                int minutes = Integer.parseInt(scnr.nextLine().trim());
+                if (minutes <= 0) {
+                    System.out.println("Minutes must be greater than 0. Book not added.");
+                    return;
+                }
+                new AudioBook(title, author, genre, type, cost, minutes);            // registers itself in Book
+            }
+
+            Book.saveToFile();   // write the updated list to the file
+            System.out.println("Book added and saved.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number. Book not added.");
+        }
+    }
+    public static void displayChoices(){ //displays cli menu
+        String choiceBox =
+                """
+                   1. Add Book
+                   2. Search Books
+                   3. Sort Books
+                   4. Display Stats
+                   5. Save Data
+                   6. Load Data
+                   0: Exit""";
+        System.out.println(choiceBox);
+        System.out.println("Enter in your choice: ");
+    }
+    private static List<Book> loadBooks() { //loads the books into an array list
+        Book.clearAllBooks();   // forget the old objects so reloading doesn't create duplicates
+
+        List<Book> books = new ArrayList<>();
+        File file = new File(BookInterface.FILE_NAME);
+
+        // A missing file just means no books yet; it is created on the first save
+        if (!file.exists()) {
+            return books;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] p = line.split(","); //turns it into a list
+                try {
+                    String title = p[0];
+                    String author = p[1];
+                    String genre = p[2];
+                    String type = p[3];
+                    int pages = 0;
+                    if (!p[4].equals("null")){ //skips over null depending on type
+                        pages = Integer.parseInt(p[4]);
+                    }
+                    int minutes = 0;
+                    if (!p[5].equals("null")){
+                        minutes = Integer.parseInt(p[5]);
+                    }
+                    double cost = Double.parseDouble(p[6]);
+
+
+                    if (type.equalsIgnoreCase("AUDIO")) {
+                        books.add(new AudioBook(title, author, genre, type, cost, minutes));
+                    } else if (type.equalsIgnoreCase("PRINTED")) {
+                        books.add(new PrintedBook(title, author, genre,type, cost, pages));
+                    } else {
+                        System.out.println("Unknown book type, skipping: " + line);
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid number, skipping: " + line);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error loading books: " + e.getMessage());
+        }
+
+        return books;
+    }
+    private static boolean isValidText(String text) { //checks if the string input is valid
+        return !text.isEmpty() && !text.contains(",");
+    }
+}
+
