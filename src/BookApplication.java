@@ -76,7 +76,7 @@ public class BookApplication {
 
         System.out.println("---- Statistics ----");
         System.out.println("Total books: " + books.size());
-        System.out.print("Books per genre:\n" + any.numberBooksPerGenre());
+        System.out.print("Books per genre:\n" + any.numberBooksPerGenre()); //all the statistics
         System.out.println("Total cost of all books: $" + String.format("%.2f", any.getTotalCost()));
         System.out.println("Average pages (printed books): "
                 + String.format("%.1f", PrintedBook.getAveragePages()));
