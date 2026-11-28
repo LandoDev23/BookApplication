@@ -1,0 +1,7 @@
+Clean Code,Robert Martin,Programming,Printed,464,null,232.0
+The Pragmatic Programmer,Andrew Hunt,Programming,Printed,352,null,176.0
+Deep Learning,Ian Goodfellow,AI,Printed,775,null,387.5
+Thinking in Java,Bruce Eckel,Programming,Printed,1150,null,575.0
+Database System Concepts,Silberschatz,Databases,Printed,1376,null,688.0
+Design Patterns,Gamma et al.,Software Engineering,Printed,395,null,197.5
+harry potter,jk rowling,fantasy,Printed,203,null,20.0
