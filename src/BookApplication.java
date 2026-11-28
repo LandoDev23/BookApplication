@@ -45,6 +45,24 @@ public class BookApplication {
             }
         }
     }
+    private static void displayStatistics(List<Book> books) {
+        if (books.isEmpty()) {
+            System.out.println("No books stored, so there are no statistics yet.");
+            return;
+        }
+
+        Book any = books.get(0);   // any book can be used to call the interface methods
+
+        System.out.println("---- Statistics ----");
+        System.out.println("Total books: " + books.size());
+        System.out.print("Books per genre:\n" + any.numberBooksPerGenre());
+        System.out.println("Total cost of all books: $" + String.format("%.2f", any.getTotalCost()));
+        System.out.println("Average pages (printed books): "
+                + String.format("%.1f", PrintedBook.getAveragePages()));
+        System.out.println("Total cost of printed books: $"
+                + String.format("%.2f", PrintedBook.getTotalPrintedCost()));
+        PrintedBook.displayLastThree();
+    }
     private static void sortBooks(Scanner scanner, List<Book> books) {
         if (books.isEmpty()) {
             System.out.println("No books to sort.");
