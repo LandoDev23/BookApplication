@@ -3,7 +3,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-
+//abstract class used by PrintedBook and AudioBook
 public abstract class Book implements BookInterface {
     private static final List<Book> allBooks = new ArrayList<>();
 
@@ -74,7 +74,7 @@ public abstract class Book implements BookInterface {
         return result;
     }
 
-    public static boolean saveToFile() {
+    public static boolean saveToFile() { //automatically saves the books to the file
         try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME))) {
             for (Book book : allBooks) {
                 writer.println(book.toFileLine());
@@ -94,7 +94,7 @@ public abstract class Book implements BookInterface {
         return new ArrayList<>(allBooks);
     }
     abstract String toFileLine();
-
+    //polymorphism shown with overiding methods
         @Override
         public String toString () {
             return "Title: " + title + ", Author: " + author + ", Genre: " + genre

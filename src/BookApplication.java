@@ -45,6 +45,24 @@ public class BookApplication {
             }
         }
     }
+    private static void saveAndLoad(Scanner scnr, List<Book> books) {
+        System.out.print("S = save data to the file, L = load data from the file: ");
+        String choice = scnr.nextLine().trim();
+
+        if (choice.equalsIgnoreCase("S")) { //saves the data
+            if (Book.saveToFile()) {
+                System.out.println("Saved " + books.size() + " book(s) to " + BookInterface.FILE_NAME);
+            }
+        } else if (choice.equalsIgnoreCase("L")) {//loads datat from file
+            List<Book> loaded = loadBooks();
+            System.out.println("Loaded " + loaded.size() + " book(s) from " + BookInterface.FILE_NAME);
+            if (!loaded.isEmpty()) {
+                loaded.get(0).displayAllBooks();
+            }
+        } else {
+            System.out.println("Invalid choice.");
+        }
+    }
     private static void displayStatistics(List<Book> books) {
         if (books.isEmpty()) {
             System.out.println("No books stored, so there are no statistics yet.");
