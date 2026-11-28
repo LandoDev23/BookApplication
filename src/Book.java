@@ -14,7 +14,7 @@ public abstract class Book implements BookInterface {
     protected double cost;
     protected String bookType;
 
-    public Book(String t, String a, String g, double c, String b){
+    public Book(String t, String a, String g, double c, String b) {
         this.title = t;
         this.author = a;
         this.genre = g;
@@ -42,36 +42,38 @@ public abstract class Book implements BookInterface {
     public abstract double getCost();
 
     @Override
-    public double getTotalCost(){
+    public double getTotalCost() {
         double total = 0;
-        for(Book book : allBooks){
+        for (Book book : allBooks) {
             total += book.getCost();
         }
         return total;
     }
+
     @Override
-        public String numberBooksPerGenre() {
-            String result = "";
-            List<String> done = new ArrayList<>();   // genres already counted
+    public String numberBooksPerGenre() {
+        String result = "";
+        List<String> done = new ArrayList<>();   // genres already counted
 
-            for (Book book : allBooks) {
-                String genre = book.getGenre();
-                if (done.contains(genre)) { //checks if the genre has already been counted
-                    continue;
-                }
-
-                int count = 0;
-                for (Book other : allBooks) {
-                    if (other.getGenre().equals(genre)) {
-                        count++;
-                    }
-                }
-
-                result += genre + ": " + count + "\n";
-                done.add(genre);
+        for (Book book : allBooks) {
+            String genre = book.getGenre();
+            if (done.contains(genre)) { //checks if the genre has already been counted
+                continue;
             }
-            return result;
+
+            int count = 0;
+            for (Book other : allBooks) {
+                if (other.getGenre().equals(genre)) {
+                    count++;
+                }
+            }
+
+            result += genre + ": " + count + "\n";
+            done.add(genre);
         }
+        return result;
+    }
+
     public static boolean saveToFile() {
         try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME))) {
             for (Book book : allBooks) {
@@ -83,20 +85,21 @@ public abstract class Book implements BookInterface {
             return false;
         }
     }
+
     public static void clearAllBooks() {
         allBooks.clear();
     }
+
     public static List<Book> getAllBooks() { //this method returns a copy of the list so that other classes have access
         return new ArrayList<>(allBooks);
     }
-    protected String toFileLine() {
-        return title + "," + author + "," + genre + "," + cost + "," + bookType;
-    }
-    @Override
-    public String toString() {
-        return "Title: " + title + ", Author: " + author + ", Genre: " + genre
-                + ", Cost: $" + String.format("%.2f", getCost()) + ", Type: " + bookType;
-    }
+    abstract String toFileLine();
+
+        @Override
+        public String toString () {
+            return "Title: " + title + ", Author: " + author + ", Genre: " + genre
+                    + ", Cost: $" + String.format("%.2f", getCost()) + ", Type: " + bookType;
+        }
 
 
-}
+    }
