@@ -20,7 +20,7 @@ public abstract class Book implements BookInterface {
         allBooks.add(this);
     }
 
-    public String getAuthor() {
+    public String getAuthor() {//encapsulation with protected variables and getter methods
         return author;
     }
 
