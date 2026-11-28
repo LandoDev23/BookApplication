@@ -3,7 +3,6 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -83,6 +82,11 @@ public class BookApplication {
         System.out.println("Total cost of printed books: $"
                 + String.format("%.2f", PrintedBook.getTotalPrintedCost()));
         PrintedBook.displayLastThree();
+        System.out.println("Average minutes (Audio books): "
+                + String.format("%.1f", AudioBook.getAverageMinutes()));
+        System.out.println("Total cost of Audio books: $"
+                + String.format("%.2f", AudioBook.getTotalAudioCost()));
+        AudioBook.displayLastThree();
     }
     private static void sortBooks( List<Book> books) {
         if (books.isEmpty()) {
@@ -206,6 +210,7 @@ public class BookApplication {
                 }
                 new PrintedBook(title, author, genre, "Printed", cost, pages);   // registers itself in Book
             } else {
+                System.out.println("Number of Minutes: ");
                 int minutes = Integer.parseInt(scnr.nextLine().trim());
                 if (minutes <= 0) {
                     System.out.println("Minutes must be greater than 0. Book not added.");

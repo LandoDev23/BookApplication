@@ -20,7 +20,7 @@ public class AudioBook extends Book{
             return minutes * COST_PER_MINUTE;
         }
 
-        public static double getAveragePages() {
+        public static double getAverageMinutes() {
             int totalMinutes = 0;
             int count = 0;
 

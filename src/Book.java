@@ -52,7 +52,7 @@ public abstract class Book implements BookInterface {
 
     @Override
     public String numberBooksPerGenre() {
-        String result = "";
+        StringBuilder result = new StringBuilder();
         List<String> done = new ArrayList<>();   // genres already counted
 
         for (Book book : allBooks) {
@@ -68,10 +68,10 @@ public abstract class Book implements BookInterface {
                 }
             }
 
-            result += genre + ": " + count + "\n";
+            result.append(genre).append(": ").append(count).append("\n");
             done.add(genre);
         }
-        return result;
+        return result.toString();
     }
 
     public static boolean saveToFile() { //automatically saves the books to the file
