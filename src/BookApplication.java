@@ -45,6 +45,37 @@ public class BookApplication {
             }
         }
     }
+    private static void sortBooks(Scanner scanner, List<Book> books) {
+        if (books.isEmpty()) {
+            System.out.println("No books to sort.");
+            return;
+        }
+
+        System.out.println("Sort by: 1. Title   2. Author   3. Cost");
+        System.out.print("Enter your choice: ");
+        String choice = scanner.nextLine().trim();
+
+        List<Book> sorted = new ArrayList<>(books);   // sort a copy; file order stays unchanged
+
+        switch (choice) {
+            case "1":
+                sorted.sort((a, b) -> a.getTitle().compareToIgnoreCase(b.getTitle())); //sorts list using List.sort
+                break;
+            case "2":
+                sorted.sort((a, b) -> a.getAuthor().compareToIgnoreCase(b.getAuthor()));
+                break;
+            case "3":
+                sorted.sort((a, b) -> Double.compare(a.getCost(), b.getCost()));
+                break;
+            default:
+                System.out.println("Invalid choice.");
+                return;
+        }
+
+        for (Book book : sorted) {
+            System.out.println(book);
+        }
+    }
     private static void searchBooks(Scanner scnr, List<Book> books) {
         System.out.print("Enter a title, author or genre to search for: ");
         String keyword = scnr.nextLine().trim().toLowerCase();
