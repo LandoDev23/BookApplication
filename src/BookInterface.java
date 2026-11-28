@@ -26,6 +26,6 @@ public interface BookInterface {
         }
     }
 
-    int numberBooksPerGenre(); //two abstract methods that need to get implemented in inherited classes
+    String numberBooksPerGenre(); //two abstract methods that need to get implemented in inherited classes
     double getTotalCost();
 }
