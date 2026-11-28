@@ -46,7 +46,7 @@ public class PrintedBook extends Book{ //this is class inheritance from Book.jav
     }
     @Override
     protected String toFileLine() {
-        return super.toFileLine() + "," + pages;
+        return title + "," + author + "," + genre + "," + this.getPages() + "," + "null" + cost;
     }
 
     @Override

@@ -47,7 +47,7 @@ public class AudioBook extends Book{
         }
         @Override
         protected String toFileLine() {
-            return super.toFileLine() + "," + minutes;
+            return title + "," + author + "," + genre + "," + "null" + this.getMinutes() + "," + cost;
         }
 
         @Override
@@ -73,6 +73,7 @@ public class AudioBook extends Book{
                 System.out.println(audio.get(i));
             }
         }
+
     }
 
 
