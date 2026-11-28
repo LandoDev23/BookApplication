@@ -45,6 +45,50 @@ public class BookApplication {
             }
         }
     }
+    private static void searchBooks(Scanner scnr, List<Book> books) {
+        System.out.print("Enter a title, author or genre to search for: ");
+        String keyword = scnr.nextLine().trim().toLowerCase();
+//gets keyword
+        if (keyword.isEmpty()) {
+            System.out.println("Search text cannot be blank.");
+            return; //validates keyword
+        }
+        //searches through each book
+        int found = 0;
+        for (Book book : books) {
+            if (matchesSearch(keyword, book)) {
+                System.out.println(book);
+                found++;
+            }
+        }
+
+        if (found == 0) {
+            System.out.println("No books matched '" + keyword + "'.");
+        }
+    }
+
+    private static boolean matchesSearch(String keyword, Book book) { //searching method
+        String text = (book.getTitle() + " " + book.getAuthor() + " " + book.getGenre()).toLowerCase();
+
+        if (text.contains(keyword)) {
+            return true;                          // exact or partial match
+        }
+
+        String[] bookWords = text.split("\\s+");
+
+        for (String searchWord : keyword.split("\\s+")) {
+            if (searchWord.length() < 3) {
+                continue;                         // too short to compare
+            }
+            String start = searchWord.substring(0, 3);
+            for (String bookWord : bookWords) { //partial match that checks if  the first 3 of keyword start the same as title
+                if (bookWord.startsWith(start)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     private static void addBook(Scanner scnr) { //add book function
         System.out.print("Book type (P = printed, A = audio): "); //see if printed or audio
         String type = scnr.nextLine().trim();
