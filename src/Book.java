@@ -9,14 +9,14 @@ public abstract class Book implements BookInterface {
     protected String author;
     protected String genre;
     protected double cost;
-    protected boolean isPrinted;
+    protected String bookType;
 
-    public Book(String t, String a, String g, double c, boolean i){
+    public Book(String t, String a, String g, double c, String b){
         this.title = t;
         this.author = a;
         this.genre = g;
         this.cost = c;
-        this.isPrinted = i;
+        this.bookType = b;
         allBooks.add(this);
     }
 
@@ -28,8 +28,8 @@ public abstract class Book implements BookInterface {
         return genre;
     }
 
-    public boolean isPrinted() {
-        return isPrinted;
+    public String bookType() {
+        return bookType;
     }
 
     public String getTitle() {
@@ -53,7 +53,7 @@ public abstract class Book implements BookInterface {
 
             for (Book book : allBooks) {
                 String genre = book.getGenre();
-                if (done.contains(genre)) {
+                if (done.contains(genre)) { //checks if the genre has already been counted
                     continue;
                 }
 
@@ -69,6 +69,12 @@ public abstract class Book implements BookInterface {
             }
             return result;
         }
+    public static List<Book> getAllBooks() { //this method returns a copy of the list so that other classes have access
+        return new ArrayList<>(allBooks);
+    }
+    protected String toFileLine() {
+        return title + "," + author + "," + genre + "," + cost + "," + bookType;
+    }
 
 
 }
